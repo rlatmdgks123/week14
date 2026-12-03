@@ -4,39 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>14주차 실습 2 · 심화</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <!--
-  실습 2 · 심화 (배포 환경 경로 및 리소스 로드 디버깅)
-
-  문제:
-  로컬(Live Server)에서는 정상 작동하던 프로젝트를 GitHub Pages(https://username.github.io/my-project/)에 배포했더니
-  스타일, 이미지, 스크립트, 페이지 이동이 모두 깨졌습니다.
-  아래 [프로젝트 폴더 구조]를 참고하여, 잘못된 HTML 구조와 모든 리소스 경로 오류를 수정하세요.
-
-  [프로젝트 폴더 구조]
-  my-project/                  <-- 배포 루트 (https://username.github.io/my-project/)
-  ├── index.html               <-- 현재 수정 중인 메인 파일
-  ├── css/
-  │   └── style.css
-  ├── js/
-  │   └── app.js
-  ├── assets/
-  │   └── img/
-  │       ├── logo.png
-  │       └── hero-banner.webp
-  └── pages/
-      └── about.html
-
-  [발생한 오류 원인]
-  1. 루트 상대 경로(`/`) 사용: GitHub Pages 서브 디렉터리(/my-project/) 환경에서 최상위 도메인(username.github.io)을 참조함
-  2. 대소문자 불일치: 로컬(Windows/macOS)과 달리 Linux 배포 서버는 파일명·폴더명의 대소문자를 엄격히 구분함
-  3. 불필요한 상위 경로(`../`) 및 오타: 현재 파일(index.html) 위치를 기준으로 잘못된 상대 경로 지정
-  4. 잘못된 HTML 문서 구조: <body> 내부에 <head>와 또 다른 <body>가 중복 중첩되어 있음
-
-  [필수 요구사항]
-  - 중복된 <html>/<head>/<body> 구조를 올바른 단일 문서 구조로 정리할 것
-  - style.css, app.js, logo.png, hero-banner.webp, about.html 경로가 모두 현재 위치(index.html) 기준의 올바른 상대 경로로 연결될 것
-  -->
-
-  <!-- 아래 코드의
+  <header>
+    <a href="./index.html">
+      <img src="./images/logo.png" alt="로고">
+    </a>
+    <nav>
+      <a href="./pages/about.html">
+        소개
+        <img src="./images/icons/arrow.svg" alt="이동 화살표">
+      </a>
+    </nav>
+  </header>
+</body>
+</html>
