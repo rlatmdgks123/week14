@@ -3,152 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- [수정] 페이지 제목에 본인의 이름이나 닉네임을 입력하세요 -->
-  <title>김승한의 포트폴리오 | Computer Science & Information Management</title>
-  <meta name="description" content="컴퓨터과학과 정보관리를 전공하는 대학생 개발자의 포트폴리오 웹사이트입니다.">
-  
-  <!-- [수정] 본인의 GitHub Pages 주소로 변경하세요 -->
-  <link rel="canonical" href="https://YOUR-GITHUB-ID.github.io/">
-
-  <!-- Open Graph / 소셜 공유 메타 태그 -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="김승한의 포트폴리오">
-  <meta property="og:description" content="컴퓨터과학 & 정보관리 전공 | 소프트웨어 및 웹 개발 포트폴리오">
-  <meta property="og:image" content="https://YOUR-GITHUB-ID.github.io/og-image.png">
-  <meta property="og:url" content="https://YOUR-GITHUB-ID.github.io/">
-  <meta property="og:site_name" content="김승한의 포트폴리오">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- 폰트: 나눔고딕 & 맑은고딕 우선 적용 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
-
+  <title>김승한의 포트폴리오</title>
   <style>
-    :root {
-      --bg-dark: #0a0c10;
-      --bg-card: #12161f;
-      --bg-card-hover: #181e2a;
-      --accent-sky: #38bdf8;      /* 시원한 가을 하늘빛 포인트 */
-      --accent-sky-dim: rgba(56, 189, 248, 0.15);
-      --text-main: #f1f5f9;
-      --text-sub: #94a3b8;
-      --border-color: #1e293b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Nanum Gothic', 'Malgun Gothic', '맑은 고딕', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.65;
-      overflow-x: hidden;
+      font-family: 'Malgun Gothic', sans-serif;
+      background-color: #0b0e14;
+      color: #f8fafc;
+      line-height: 1.6;
     }
-
-    /* 상단 네비게이션 */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(10, 12, 16, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .nav-container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid #1e293b;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.2rem;
-      color: var(--text-main);
-      text-decoration: none;
-      letter-spacing: -0.5px;
-    }
-
-    .logo span {
-      color: var(--accent-sky);
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.75rem;
-    }
-
-    nav a {
-      color: var(--text-sub);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 700;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--accent-sky);
-    }
-
-    /* 메인 히어로 섹션 (블랙 & 쿨톤 스카이 그라데이션) */
+    .logo { font-weight: bold; font-size: 1.2rem; color: #38bdf8; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; }
+    nav a:hover { color: #38bdf8; }
+    .container { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem; }
     .hero {
-      padding: 6rem 1.5rem 5rem;
-      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(10, 12, 16, 1) 70%);
+      padding: 4rem 1.5rem;
       text-align: center;
-      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(180deg, rgba(56,189,248,0.12) 0%, rgba(11,14,20,0) 100%);
+      border-bottom: 1px solid #1e293b;
     }
-
-    .hero-inner {
-      max-width: 800px;
-      margin: 0 auto;
+    .hero h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .hero h1 span { color: #38bdf8; }
+    .hero p { color: #94a3b8; max-width: 560px; margin: 0 auto; }
+    h2 { font-size: 1.4rem; margin-bottom: 1.2rem; color: #38bdf8; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 3rem;
     }
-
-    .badge {
-      display: inline-block;
-      padding: 0.4rem 0.9rem;
-      background: var(--accent-sky-dim);
-      color: var(--accent-sky);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 999px;
+    .card {
+      background: #131822;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .card h3 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+    .card p { color: #94a3b8; font-size: 0.92rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem; }
+    .tag {
+      background: #131822;
+      border: 1px solid #1e293b;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #1e293b;
+      color: #64748b;
       font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 1.25rem;
     }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">김승한.dev</div>
+    <nav>
+      <a href="#about">소개</a>
+      <a href="#skills">기술</a>
+      <a href="#projects">프로젝트</a>
+    </nav>
+  </header>
 
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 1.25rem;
-      letter-spacing: -1px;
-    }
+  <div class="hero">
+    <h1>안녕하세요, 개발자 <span>김승한</span>입니다.</h1>
+    <p>컴퓨터과학과 정보관리를 전공하며, 데이터와 웹 기술을 결합해 유용한 소프트웨어를 만듭니다.</p>
+  </div>
 
-    .hero h1 span {
-      color: var(--accent-sky);
-    }
+  <main class="container">
+    <section id="about">
+      <h2>About</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>컴퓨터과학</h3>
+          <p>Python, C 기반의 논리적 문제 해결과 웹 프론트엔드/백엔드 구현을 다룹니다.</p>
+        </div>
+        <div class="card">
+          <h3>정보관리</h3>
+          <p>데이터의 체계적인 구조화와 시각화를 통해 직관적인 정보 전달을 설계합니다.</p>
+        </div>
+      </div>
+    </section>
 
-    .hero p {
-      color: var(--text-sub);
-      font-size: 1.1rem;
-      max-width: 620px;
-      margin: 0 auto 2rem;
-    }
+    <section id="skills">
+      <h2>Tech Stack</h2>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">C</span>
+        <span class="tag">HTML / CSS / JS</span>
+        <span class="tag">React / Vite</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Three.js</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+    </section>
 
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>ChampionTracker</h3>
+          <p>Python과 Flask, JSON 데이터를 활용해 매치업 승률과 카운터 픽을 분석하는 웹 앱</p>
+        </div>
+        <div class="card">
+          <h3>3D 인터랙티브 웹 프로토타입</h3>
+          <p>Three.js와 React를 결합해 3D 시각화와 맞춤형 퀴즈 기능을 구현한 웹 프로젝트</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 김승한. All rights reserved.</footer>
+</body>
+</html>
