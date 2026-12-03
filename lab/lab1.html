@@ -1,38 +1,154 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <!-- 1. 기본 및 SEO 메타 -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>개발자를 위한 기술 문서 협업 툴 | 코드노트(CodeNote)</title>
-  <meta name="description" content="마크다운 기반 실시간 코드 리뷰와 API 명세서 관리를 한곳에서 해결하는 개발자 전용 협업 플랫폼입니다.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://codenote.kr/">
+  <!-- [수정] 페이지 제목에 본인의 이름이나 닉네임을 입력하세요 -->
+  <title>김승한의 포트폴리오 | Computer Science & Information Management</title>
+  <meta name="description" content="컴퓨터과학과 정보관리를 전공하는 대학생 개발자의 포트폴리오 웹사이트입니다.">
+  
+  <!-- [수정] 본인의 GitHub Pages 주소로 변경하세요 -->
+  <link rel="canonical" href="https://YOUR-GITHUB-ID.github.io/">
 
-  <!-- 2. Open Graph (카카오톡, 페이스북, 링크드인 등) -->
+  <!-- Open Graph / 소셜 공유 메타 태그 -->
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:site_name" content="코드노트(CodeNote)">
-  <meta property="og:title" content="개발자를 위한 기술 문서 협업 툴 | 코드노트">
-  <meta property="og:description" content="마크다운 기반 실시간 코드 리뷰와 API 명세서 관리를 한곳에서 해결하세요.">
-  <meta property="og:url" content="https://codenote.kr/">
-  <meta property="og:image" content="https://codenote.kr/assets/images/og-cover.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="코드노트 대시보드 및 실시간 마크다운 에디터 미리보기">
-
-  <!-- 3. Twitter(X) Card -->
+  <meta property="og:title" content="김승한의 포트폴리오">
+  <meta property="og:description" content="컴퓨터과학 & 정보관리 전공 | 소프트웨어 및 웹 개발 포트폴리오">
+  <meta property="og:image" content="https://YOUR-GITHUB-ID.github.io/og-image.png">
+  <meta property="og:url" content="https://YOUR-GITHUB-ID.github.io/">
+  <meta property="og:site_name" content="김승한의 포트폴리오">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="개발자를 위한 기술 문서 협업 툴 | 코드노트">
-  <meta name="twitter:description" content="마크다운 기반 실시간 코드 리뷰와 API 명세서 관리를 한곳에서 해결하세요.">
-  <meta name="twitter:image" content="https://codenote.kr/assets/images/og-cover.png">
 
-  <!-- 4. 파비콘 및 모바일 브라우저 테마 -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#1E293B">
+  <!-- 폰트: 나눔고딕 & 맑은고딕 우선 적용 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
 
-  <!-- 5. 구조화 데이터 (Schema.org JSON-LD) -->
-  <script type="application/ld+json">
-  {
+  <style>
+    :root {
+      --bg-dark: #0a0c10;
+      --bg-card: #12161f;
+      --bg-card-hover: #181e2a;
+      --accent-sky: #38bdf8;      /* 시원한 가을 하늘빛 포인트 */
+      --accent-sky-dim: rgba(56, 189, 248, 0.15);
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --border-color: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nanum Gothic', 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 12, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent-sky);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-sky);
+    }
+
+    /* 메인 히어로 섹션 (블랙 & 쿨톤 스카이 그라데이션) */
+    .hero {
+      padding: 6rem 1.5rem 5rem;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(10, 12, 16, 1) 70%);
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 0.9rem;
+      background: var(--accent-sky-dim);
+      color: var(--accent-sky);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-sky);
+    }
+
+    .hero p {
+      color: var(--text-sub);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex
