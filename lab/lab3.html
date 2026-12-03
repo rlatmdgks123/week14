@@ -3,16 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>14주차 실습 3</title>
+  <title>14주차 실습 3 · 심화 (한 학기 포트폴리오 아카이브)</title>
 </head>
 <body>
   <!--
-  실습 3 · 심화
+  실습 3 · 심화 (시맨틱 HTML & 접근성을 갖춘 한 학기 포트폴리오 아카이브)
 
-  문제: 한 학기 동안 만든 것을 소개하는 문서를 HTML로 만드세요. 제목·한 줄 소개·내 결과물 주소 링크(새 탭)·만든 것 목록(JavaScript 과제 ①·② 포함)·사용 기술이 들어가야 하고, 시맨틱 태그로 감싸세요.
-  힌트: 실제 GitHub 리포에는 README.md로 쓰지만, 여기서는 HTML 구조 연습으로 만들어 봅니다. 주소는 예시 주소를 써도 됩니다.
-  꼭 들어가야 하는 것: <main>  <h1>  <a href  target="_blank"  <ul>  <section>
+  문제:
+  한 학기 동안 제작한 웹 프로젝트를 정리하는 '포트폴리오 아카이브 페이지'를 시맨틱 HTML로 완성하세요.
+  단순한 태그 나열을 넘어, 문서의 논리적 계층 구조(Outline)와 외부 링크 보안, 웹 접근성 기준을 모두 충족해야 합니다.
+
+  [필수 요구사항]
+  1. 전체 문서 골격 (시맨틱 레이아웃)
+     - <header>: 포트폴리오 제목(<h1>), 한 줄 소개(<p>), 페이지 내 섹션 이동 목차(<nav> + 앵커 링크 #projects, #skills, #retrospective)
+     - <main>: 핵심 콘텐츠 영역 (3개의 <section>으로 분리)
+     - <footer>: 작성자 정보, GitHub 전체 프로필 링크, 저작권 표기(<small>)
+
+  2. 섹션 1 · 프로젝트 목록 (#projects)
+     - <h2> 제목과 프로젝트 목록(<ul> > <li>) 구성
+     - 각 프로젝트 항목 내부는 독립적인 콘텐츠 단위인 <article>로 감쌀 것
+     - 최소 3개 이상의 프로젝트 포함 (특히 'JavaScript 과제 ①'과 'JavaScript 과제 ②'는 반드시 포함)
+     - 각 <article> 내부 필수 요소:
+       · <h3> 프로젝트명, 핵심 기능 요약(<p>), 사용 기술 태그 목록(<ul>)
+       · 라이브 데모 및 GitHub 저장소 바로가기 링크 (<a href="..." target="_blank" rel="noopener noreferrer">)
+       · 시각 자료 영역 (<figure> + <img> + <figcaption>)
+
+  3. 섹션 2 · 한 학기 사용 기술 스택 (#skills)
+     - <h2> 제목과 정의 목록(<dl>, <dt>, <dd>)을 사용하여 분야별(Markup & Style / Programming / Deploy & Tools) 기술과 활용 수준을 구조화
+
+  4. 섹션 3 · 학기 회고 및 트러블슈팅 (#retrospective)
+     - <h2> 제목과 함께 가장 인상 깊었던 문제 해결 경험을 <blockquote cite="..."> 또는 <details>/<summary>를 활용해 정리
+
+  5. 보안 및 웹 접근성 체크포인트
+     - 모든 target="_blank" 링크에는 탭내빙(Tabnabbing) 방지를 위해 rel="noopener noreferrer"를 반드시 함께 명시할 것
+     - 새 탭으로 열리는 링크 텍스트에는 스크린 리더 사용자를 위한 안내(예: aria-label 또는 시각적 텍스트)를 포함할 것
+
+  [꼭 들어가야 하는 핵심 태그 및 속성]
+  <header>  <nav>  <main>  <section>  <article>  <figure>  <figcaption>  <dl>  <dt>  <dd>  <footer>
+  <h1>  <h2>  <h3>  <ul>  target="_blank"  rel="noopener noreferrer"
   -->
-  <!-- 여기에 HTML을 작성하세요 -->
+
+  <!-- 여기에 시맨틱 HTML 문서를 작성하세요 -->
 </body>
 </html>
